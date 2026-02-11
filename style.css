@@ -1,44 +1,327 @@
 @font-face {
-    font-family: "Love";
-    src: url(./love.ttf);
+  font-family: "Love";
+  src: url(./love.ttf);
 }
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    flex-wrap: wrap;
-    background-color: rgb(250, 250, 250);
-    font-family: "Love", sans-serif;
-    height: 100vh;
+/* =====================
+   BASE
+   ===================== */
+body{
+  margin: 0;
+  height: 100vh;
+  font-family: "Love", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-.btn {
-    display: flex;
-    gap: 30px;
+/* =====================
+   PAGE PRINCIPALE (ROSE)
+   ===================== */
+body:not(.yes-page){
+  background: linear-gradient(135deg, #fff1f5, #ffe6ec);
+}
+
+/* =====================
+   PAGE YES (VIOLET)
+   ===================== */
+body.yes-page{
+  background: radial-gradient(circle at top, #5a2a82, #1a0626);
+}
+
+/* =====================
+   CARTE
+   ===================== */
+.card{
+  background: rgba(255,255,255,0.85);
+  padding: 30px 40px 40px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(240,128,128,0.25);
+  position: relative;
+  z-index: 1;
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{ transform: scale(0.85); opacity: 0; }
+  to{ transform: scale(1); opacity: 1; }
+}
+
+img{
+  width: min(320px, 80vw);
+  margin-bottom: 10px;
+}
+
+/* =====================
+   TEXTES
+   ===================== */
+h1{
+  color: #F08080;
+  text-transform: uppercase;
+  font-size: 42px;
+  margin: 10px 0;
+}
+
+.subtitle{
+  color: #cc6f7d;
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+/* =====================
+   BOUTONS
+   ===================== */
+.btn{
+  display: flex;
+  justify-content: center;
+  gap: 30px;
 }
 
 button{
-    width: 100px;
-    height: 50px;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
+  width: 120px;
+  height: 55px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
 }
 
-.yes {
-    background-color: #88ED99;
-    transition: width .5s; height: .5s;
+.yes{
+  background-color: #88ED99;
+  transition: width .5s, height .5s, font-size .5s;
 }
 
-.no {
-    background-color: #D45E5E;
+.no{
+  background-color: #D45E5E;
 }
 
-h1 {
-    color: #F08080;
-    text-transform: uppercase;
-    font-size: 40px;
+/* =====================
+   MESSAGE YES / NO
+   ===================== */
+#response-message{
+  margin-top: 20px;
+  min-height: 45px;
+  text-align: center;
+  white-space: pre-line;
+}
+
+#response-message.msg{
+  font-size: 24px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 10px 25px rgba(240,128,128,0.18);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.45s ease forwards;
+}
+
+#response-message.msg-no{
+  color: #b23b3b;
+  border: 1px solid rgba(178,59,59,0.3);
+}
+
+#response-message.msg-yes{
+  color: #8f3f4b;
+  border: 1px solid rgba(240,128,128,0.35);
+}
+
+@keyframes fadeUp{
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* =====================
+   CŒURS
+   ===================== */
+.hearts{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hearts span{
+  position: absolute;
+  bottom: -10%;
+  animation: floatUp linear infinite;
+  opacity: 0.75;
+}
+
+.hearts span:nth-child(odd){ font-size: 20px; }
+.hearts span:nth-child(even){ font-size: 28px; }
+
+.hearts span:nth-child(1){ left: 5%; animation-duration: 9s; }
+.hearts span:nth-child(2){ left: 15%; animation-duration: 11s; }
+.hearts span:nth-child(3){ left: 25%; animation-duration: 8s; }
+.hearts span:nth-child(4){ left: 35%; animation-duration: 13s; }
+.hearts span:nth-child(5){ left: 45%; animation-duration: 10s; }
+.hearts span:nth-child(6){ left: 55%; animation-duration: 12s; }
+.hearts span:nth-child(7){ left: 65%; animation-duration: 9s; }
+.hearts span:nth-child(8){ left: 75%; animation-duration: 11s; }
+.hearts span:nth-child(9){ left: 85%; animation-duration: 8s; }
+.hearts span:nth-child(10){ left: 95%; animation-duration: 14s; }
+
+@keyframes floatUp{
+  from{ transform: translateY(0) rotate(0deg); }
+  to{ transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* =====================
+   BOUTON REVOIR
+   ===================== */
+.corner-btn{
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.75);
+  color: #b44a5a;
+  font-size: 18px;
+  cursor: pointer;
+  border: none;
+}
+
+/* =====================
+   TABLEAU (ANIMATION LENTE)
+   ===================== */
+.info-grid{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.info-box{
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(240,128,128,0.22);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(240,128,128,0.10);
+
+  opacity: 0;
+  transform: translateY(14px);
+  animation: boxAppear 1.2s ease forwards;
+}
+
+.info-box:nth-child(1){ animation-delay: 0.6s; }
+.info-box:nth-child(2){ animation-delay: 1.3s; }
+.info-box:nth-child(3){ animation-delay: 2s; }
+.info-box:nth-child(4){ animation-delay: 2.7s; }
+
+@keyframes boxAppear{
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.info-title{
+  margin: 0 0 8px;
+  color: #cc6f7d;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.info-value{
+  margin: 0;
+  font-size: 20px;
+  color: #8f3f4b;
+}
+
+/* =====================
+   HALO GIF
+   ===================== */
+.halo-gif{
+  filter:
+    drop-shadow(0 0 35px rgba(240,128,128,0.55))
+    drop-shadow(0 0 70px rgba(240,128,128,0.35));
+}
+
+/* =====================
+   Lieu = bouton texte (même style que les autres cases)
+   ===================== */
+.map-link{
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =====================
+   MODAL CARTE (grand + centré)
+   ===================== */
+.map-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+}
+
+.map-modal.is-open{
+  display: block;
+}
+
+.map-modal__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Fenêtre centrée + beaucoup plus grande */
+.map-modal__panel{
+  position: relative;
+  width: min(1100px, 94vw);
+  height: min(720px, 86vh);
+  margin: 6vh auto;
+  background: rgba(255,255,255,0.92);
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Carte grande */
+.map-modal__frame{
+  width: 100%;
+  flex: 1;
+  border: 0;
+}
+
+/* Actions en bas */
+.map-modal__actions{
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.95);
+}
+
+/* Bouton fermer = autre couleur */
+.map-modal__close{
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.9);
+  color: #6b2bbf;               /* violet (tu peux changer) */
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+
+.map-modal__close:hover{
+  filter: brightness(1.03);
+  transform: translateY(-1px);
 }

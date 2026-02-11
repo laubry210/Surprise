@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surprise</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <img src="https://media1.tenor.com/m/rv20dFusX-QAAAAC/love.gif" alt="">
-    <h1>Veux-tu être ma valentine ? </h1>
-    
-    <div class"btn">
-        <button class="yes" onclick="clickfunc()">Yes</button>
-        <button class="no" onclick="increaseSize()">No</button>
+
+  <!-- Cœurs animés en fond -->
+  <div class="hearts">
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💗</span>
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💗</span>
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💗</span>
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💗</span>
+  </div>
+
+  <!-- Carte centrale -->
+  <div class="card">
+    <img src="https://media1.tenor.com/m/rv20dFusX-QAAAAC/love.gif" alt="love">
+
+    <h1>Veux-tu être<br>ma valentine ? </h1>
+
+    <div class="btn">
+      <button class="yes" onclick="clickYes()">Yes</button>
+      <button class="no" onclick="clickNo()">No</button>
     </div>
 
-    <script src="script.js"></script>
-</body>
+    <!-- Message affiché après clic -->
+    <p id="response-message"></p>
+  </div>
 
+  <script src="script.js"></script>
+</body>
 </html>

@@ -1,14 +1,27 @@
-function clickfunc() {
-  window.location.href = "page-yes.html";
+const message = document.getElementById("response-message");
+
+function clickYes() {
+  message.textContent = "MINIMUUUUUM !!!";
+  message.className = "msg msg-yes";
+
+  // Redirection après 2 secondes
+  setTimeout(() => {
+    window.location.href = "page-yes.html";
+  }, 2000);
 }
 
-function increaseSize() {
+function clickNo() {
   const yesButton = document.querySelector(".yes");
 
-  yesButton.style.width = (yesButton.offsetWidth + 70) + "px";
-  yesButton.style.height = (yesButton.offsetHeight + 70) + "px";
+  // Le bouton YES grossit
+  yesButton.style.width = yesButton.offsetWidth + 70 + "px";
+  yesButton.style.height = yesButton.offsetHeight + 70 + "px";
 
   const currentFontSize = window.getComputedStyle(yesButton).fontSize;
-  const newFontSize = parseInt(currentFontSize, 10) + 20 + "px";
-  yesButton.style.fontSize = newFontSize;
+  yesButton.style.fontSize =
+    parseInt(currentFontSize, 10) + 20 + "px";
+
+  // Message troll
+  message.textContent = "C’est une blague ?";
+  message.className = "msg msg-no";
 }

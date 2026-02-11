@@ -1,14 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surprise</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <img src="https://media1.tenor.com/images/c61b407257c30373b1c3c65cf6b79ea5/tenor.gif?itemid=18455293" alt="">
-    <h1>Let's GOOOOOOOOOO</h1>
-    
+
+<body class="yes-page">
+
+  <button class="corner-btn" onclick="window.location.href='index.html'">↩ Revoir</button>
+
+  <div class="hearts">
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💗</span>
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💗</span>
+  </div>
+
+  <div class="card">
+
+    <img class="halo-gif"
+         src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTFuMjFuMDZldTZkOWV6M2k2a29kYWVlYmRhbG5pdXEyZW1yZWoyMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/t3sZxY5zS5B0z5zMIz/200.webp"
+         alt="yes">
+
+    <h1>PARFAIT MON BB<br>LET'S GOOOOOOO</h1>
+
+    <p class="subtitle">
+      Hop, vu que je suis un mec organisé 
+    </p>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <p class="info-title">📍 Lieu</p>
+        <p class="info-value">
+          <!-- même style que les autres : on fait un "lien texte" -->
+          <button class="map-link" id="openMapBtn" type="button">Chalon-sur-Saône</button>
+        </p>
+      </div>
+
+      <div class="info-box">
+        <p class="info-title">📅 Date</p>
+        <p class="info-value">14 février</p>
+      </div>
+
+      <div class="info-box">
+        <p class="info-title">⏰ Heure</p>
+        <p class="info-value">20:00</p>
+      </div>
+
+      <div class="info-box">
+        <p class="info-title">✨ Bonus</p>
+        <p class="info-value">Chocolat spécial 😏</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL CARTE (grand, centré, sans titre/footer) -->
+  <div class="map-modal" id="mapModal" aria-hidden="true">
+    <div class="map-modal__backdrop" id="closeMapBackdrop"></div>
+
+    <div class="map-modal__panel" role="dialog" aria-modal="true" aria-label="Carte">
+      <iframe
+        id="mapFrame"
+        class="map-modal__frame"
+        title="Carte OpenStreetMap"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src=""
+      ></iframe>
+
+      <!-- bouton fermer EN DESSOUS -->
+      <div class="map-modal__actions">
+        <button class="map-modal__close" id="closeMapBtn" type="button">Fermer ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LAT = 46.79242777986908;
+    const LON = 4.854344383666152;
+
+    const openBtn = document.getElementById("openMapBtn");
+    const modal = document.getElementById("mapModal");
+    const closeBtn = document.getElementById("closeMapBtn");
+    const closeBackdrop = document.getElementById("closeMapBackdrop");
+    const mapFrame = document.getElementById("mapFrame");
+
+    function buildOsmEmbedUrl(lat, lon) {
+      // zone autour du pin (ajuste si tu veux encore plus zoomé)
+      const dLat = 0.012;
+      const dLon = 0.018;
+
+      const left = lon - dLon;
+      const right = lon + dLon;
+      const top = lat + dLat;
+      const bottom = lat - dLat;
+
+      const bbox = `${left},${bottom},${right},${top}`;
+      const marker = `${lat},${lon}`;
+
+      return `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${encodeURIComponent(marker)}`;
+    }
+
+    function openMap() {
+      mapFrame.src = buildOsmEmbedUrl(LAT, LON);
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMap() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      mapFrame.src = "";
+      document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openMap);
+    closeBtn.addEventListener("click", closeMap);
+    closeBackdrop.addEventListener("click", closeMap);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeMap();
+    });
+  </script>
+
 </body>
 </html>
